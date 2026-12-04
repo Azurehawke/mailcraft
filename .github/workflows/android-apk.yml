@@ -46,6 +46,7 @@ jobs:
           {
             echo "ANDROID_NDK_HOME=$ANDROID_NDK_LATEST_HOME"
             echo "ANDROID_NDK_ROOT=$ANDROID_NDK_LATEST_HOME"
+            echo "ANDROID_NDK=$ANDROID_NDK_LATEST_HOME"
           } >> "$GITHUB_ENV"
 
       - name: Signing key from secrets (optional)
