@@ -1658,7 +1658,7 @@ checksum = "75b325c5dbd37f80359721ad39aca5a29fb04c89279657cffdda8736d0c0b9d2"
 [[package]]
 name = "dpi"
 version = "0.1.1"
-source = "git+https://github.com/UCSLabs/winit?rev=1477b126a8c3d3d2add446c93492454ba833074d#1477b126a8c3d3d2add446c93492454ba833074d"
+source = "git+https://github.com/Azurehawke/winit?rev=1d8a0a36d8a28d584decb6b074f25b4e1e15695a#1d8a0a36d8a28d584decb6b074f25b4e1e15695a"
 
 [[package]]
 name = "dpi"
@@ -3457,6 +3457,7 @@ dependencies = [
  "schannel",
  "serde_json",
  "thiserror 2.0.21",
+ "webpki-root-certs",
 ]
 
 [[package]]
@@ -7533,7 +7534,7 @@ checksum = "589f6da84c646204747d1270a2a5661ea66ed1cced2631d546fdfb155959f9ec"
 [[package]]
 name = "winit"
 version = "0.30.13"
-source = "git+https://github.com/UCSLabs/winit?rev=1477b126a8c3d3d2add446c93492454ba833074d#1477b126a8c3d3d2add446c93492454ba833074d"
+source = "git+https://github.com/Azurehawke/winit?rev=1d8a0a36d8a28d584decb6b074f25b4e1e15695a#1d8a0a36d8a28d584decb6b074f25b4e1e15695a"
 dependencies = [
  "ahash",
  "android-activity",
