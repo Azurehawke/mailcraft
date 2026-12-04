@@ -4,7 +4,7 @@
 # Needs: the Android SDK (ANDROID_HOME or ANDROID_SDK_ROOT, with build-tools and
 # platforms;android-34), the NDK (ANDROID_NDK_HOME), `rustup target add aarch64-linux-android` and
 # `cargo install cargo-ndk`. No Gradle and no Java: the app is a NativeActivity whose code is the
-# library (apps/mailcraft-android), so aapt2 links the manifest and icon, the library goes into
+# library (apps/mailcraft-android-egui), so aapt2 links the manifest and icon, the library goes into
 # the archive, then zipalign and apksigner finish it. (The same recipe as WordCraft's port.)
 #
 # Signing: ANDROID_KEYSTORE (a path) with ANDROID_KEYSTORE_PASSWORD and ANDROID_KEY_ALIAS when
