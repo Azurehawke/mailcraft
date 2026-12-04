@@ -69,11 +69,13 @@ jobs:
 
       - name: Build the APK
         env:
-          VERSION_CODE: ${{ github.run_number }}
           # The app compares this with the builds published below, to say when one is out.
-          MAILCRAFT_ANDROID_BUILD: ${{ github.run_number }}
+          MAILCRAFT_ANDROID_BUILD: ${{ github.run_id }}
         run: |
           set -o pipefail
+          # Android won't install a lower version code over one already on the tablet; the earlier
+          # workflow counted from 1 as well, so this one starts above it.
+          export VERSION_CODE=$((GITHUB_RUN_NUMBER + 100))
           bash packaging/android/build-apk.sh 2>&1 | tee "$RUNNER_TEMP/build.log"
 
       # The log, readable without the Actions log viewer: compiler errors as annotations, and the
@@ -102,7 +104,7 @@ jobs:
         run: |
           # Each build keeps its own release, numbered by the run, which the app looks for when it
           # starts (`android-<number>`). android-latest is kept pointing at the newest for the link.
-          gh release create "android-${{ github.run_number }}" target/android-apk/mailcraft.apk \
+          gh release create "android-${{ github.run_id }}" target/android-apk/mailcraft.apk \
             --prerelease --target "$GITHUB_SHA" \
             --title "MailCraft for Android (build ${{ github.run_number }})" \
             --notes "Built from ${GITHUB_SHA::7} on the android branch. Install mailcraft.apk on the tablet."
