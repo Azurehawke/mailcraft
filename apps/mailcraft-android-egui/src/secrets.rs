@@ -11,7 +11,7 @@ use std::sync::Mutex;
 
 use jni::objects::{JByteArray, JObject, JValue};
 use jni::{Env, JavaVM, jni_sig, jni_str};
-use mailcraft_ui_egui::{SecretStore, StoreTrouble};
+use mailcraft_ui_egui::{SecretError, SecretStore, StoreTrouble};
 use sha2::{Digest, Sha256};
 use winit::platform::android::activity::AndroidApp;
 
@@ -67,14 +67,18 @@ impl SecretStore for AndroidSecrets {
         }
     }
 
-    fn set(&self, key: &str, secret: &str) -> Result<(), String> {
-        let sealed = with_env(&self.android, |env| seal(env, secret.as_bytes())).inspect_err(|_| self.trouble(StoreTrouble::Unavailable))?;
-        std::fs::create_dir_all(&self.dir).map_err(|e| format!("{e}"))?;
+    fn set(&self, key: &str, secret: &str) -> Result<(), SecretError> {
+        // The platform's own words may echo the secret, so the reason given is ours alone.
+        let sealed = with_env(&self.android, |env| seal(env, secret.as_bytes())).map_err(|_| {
+            self.trouble(StoreTrouble::Unavailable);
+            SecretError::Refused
+        })?;
+        std::fs::create_dir_all(&self.dir).map_err(|_| SecretError::Refused)?;
         let path = self.file(key);
         // Written beside the file, then renamed over it, so a cut-off write never leaves half a secret.
         let temp = path.with_extension("tmp");
-        std::fs::write(&temp, &sealed).map_err(|e| format!("{e}"))?;
-        std::fs::rename(&temp, &path).map_err(|e| format!("{e}"))
+        std::fs::write(&temp, &sealed).map_err(|_| SecretError::Refused)?;
+        std::fs::rename(&temp, &path).map_err(|_| SecretError::Refused)
     }
 
     fn delete(&self, key: &str) {
