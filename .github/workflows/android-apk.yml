@@ -41,8 +41,12 @@ jobs:
         run: cargo install cargo-ndk --locked
 
       - name: Use the runner's NDK
-        run: echo "ANDROID_NDK_HOME=$ANDROID_NDK_LATEST_HOME" >> "$GITHUB_ENV"
-          echo "ANDROID_NDK_ROOT=$ANDROID_NDK_LATEST_HOME" >> "$GITHUB_ENV"
+        run: |
+          # cargo-ndk panics when the two variables name different NDKs; the runner sets both.
+          {
+            echo "ANDROID_NDK_HOME=$ANDROID_NDK_LATEST_HOME"
+            echo "ANDROID_NDK_ROOT=$ANDROID_NDK_LATEST_HOME"
+          } >> "$GITHUB_ENV"
 
       - name: Signing key from secrets (optional)
         env:
